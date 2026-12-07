@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="CineLine — каталог фильмов, сериалов и аниме с постерами, описаниями и рейтингами.">
+<meta name="theme-color" content="#090b10">
+<title>CineLine — фильмы, сериалы и аниме</title>
+<style>
+:root{--bg:#080a0f;--panel:#141923;--panel2:#1c2330;--muted:#9ba4b4;--red:#e50914;--white:#f7f8fb;--line:#2b3341}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,Helvetica,sans-serif}
+button,input{font:inherit}button{cursor:pointer}
+header{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:22px;padding:12px 5vw;background:#08090dec;position:sticky;top:0;z-index:5;backdrop-filter:blur(14px);border-bottom:1px solid #ffffff0c}
+.logo{font-size:29px;font-weight:900;letter-spacing:-1.7px;color:#ff5364;text-decoration:none;white-space:nowrap}.logo span{color:#fff}
+nav{display:flex;gap:23px}nav a{color:#dce0e8;text-decoration:none;font-size:14px}nav a:hover{color:#ff5965}
+.header-tools{display:flex;gap:9px;align-items:center}.search{background:#171d29;border:1px solid #343d4e;border-radius:22px;padding:11px 16px;color:white;width:min(230px,28vw);outline:none}.search:focus{border-color:#e84a56}.icon-btn{background:#171d29;border:1px solid #343d4e;color:#e7eaf0;border-radius:50%;width:42px;height:42px}
+.hero{min-height:420px;padding:78px 7vw 58px;display:flex;align-items:center;background:linear-gradient(90deg,#080a10 0%,#080a10e8 38%,#080a1050 100%),radial-gradient(ellipse at 77% 35%,#8d1835 0%,#3b1736 23%,#18213a 50%,#0a0c13 78%);position:relative;overflow:hidden}
+.hero:after{content:"CINELINE";position:absolute;right:3vw;top:55px;font-size:clamp(50px,11vw,150px);font-weight:900;letter-spacing:-8px;color:#ffffff0c;white-space:nowrap}
+.hero-content{max-width:650px;position:relative;z-index:1}.eyebrow{color:#ff6671;text-transform:uppercase;font-weight:bold;letter-spacing:2.5px;font-size:12px}
+h1{font-size:clamp(40px,6vw,68px);line-height:.98;margin:17px 0}.hero p{color:#c2c8d3;line-height:1.7;max-width:560px;font-size:16px}
+.actions{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap}.btn{border:0;border-radius:7px;padding:13px 19px;font-weight:bold;cursor:pointer;transition:.2s}.btn:hover{filter:brightness(1.13);transform:translateY(-1px)}.primary{background:var(--red);color:white}.secondary{background:#293141;color:#fff;border:1px solid #3a4558}.ghost{background:#171d29;color:#e9edf5;border:1px solid #394355}
+main{padding:28px 5vw 70px}.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:28px 0 16px}.section-head h2{font-size:23px;margin:0}.hint{color:var(--muted);font-size:13px}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin:16px 0 22px}.chip{background:#1b202b;color:#d9dce4;border:1px solid #343b49;padding:9px 16px;border-radius:20px}.chip.active,.chip:hover{background:var(--red);border-color:var(--red);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px}.card{min-width:0;cursor:pointer;outline:none}.poster{aspect-ratio:2/3;border-radius:9px;display:block;width:100%;object-fit:cover;background:linear-gradient(145deg,#351724,#121a2c);box-shadow:0 8px 22px #0007;transition:transform .22s,box-shadow .22s}.card:hover .poster,.card:focus-visible .poster{transform:translateY(-5px);box-shadow:0 14px 30px #000a}.poster-wrap{position:relative}.rating{position:absolute;top:9px;left:9px;background:#090b10df;border:1px solid #ffffff25;border-radius:5px;padding:5px 7px;font-size:12px;font-weight:bold}.type-tag{position:absolute;right:8px;bottom:8px;background:#090b10df;border-radius:5px;padding:5px 7px;font-size:10px;color:#fff}
+.name{font-weight:bold;margin-top:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.meta{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:12px;margin-top:7px}.empty{display:none;color:var(--muted);padding:38px 0;text-align:center;line-height:1.6}.status{padding:14px 16px;border:1px solid #343b49;background:#111722;border-radius:9px;color:#b9c1ce;font-size:14px;line-height:1.6;margin:18px 0}.status strong{color:#fff}.status.error{border-color:#74313a;color:#ffc2c7}.status.success{border-color:#285c43;color:#b9f2ce}
+.load-row{text-align:center;margin:28px 0}.load-row button:disabled{opacity:.45;cursor:default}
+.notice{margin-top:48px;padding:18px 20px;border:1px solid #2c3340;background:#11151e;border-radius:9px;color:#aeb5c4;font-size:13px;line-height:1.7}.notice strong{color:#fff}
+footer{border-top:1px solid #252b36;padding:25px 5vw;color:#858c9a;font-size:13px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.modal{display:none;position:fixed;inset:0;background:#000d;z-index:10;align-items:center;justify-content:center;padding:18px;overflow:auto}.modal.open{display:flex}.dialog{max-width:760px;width:100%;max-height:92vh;overflow:auto;background:#151b26;border:1px solid #343d4c;border-radius:14px;padding:24px;box-shadow:0 20px 70px #000b}.dialog-head{display:flex;justify-content:space-between;gap:15px;align-items:start}.dialog h3{font-size:25px;margin:0 0 12px}.close{background:none;color:#fff;border:0;font-size:28px;line-height:1;cursor:pointer}.details{display:grid;grid-template-columns:190px 1fr;gap:22px;margin-top:12px}.details img{width:100%;border-radius:9px;aspect-ratio:2/3;object-fit:cover;background:#252b38}.details p{color:#c1c8d4;line-height:1.65}.detail-meta{color:#aab3c2;font-size:13px;line-height:1.8}.key-input{width:100%;padding:13px 14px;background:#0d1119;border:1px solid #394355;border-radius:8px;color:#fff;margin:9px 0 13px;outline:none}.small{font-size:12px;color:#aab3c2;line-height:1.6}.link{color:#ff6873}
+.spinner{width:22px;height:22px;border:3px solid #ffffff35;border-top-color:#fff;border-radius:50%;display:inline-block;animation:spin .8s linear infinite;vertical-align:middle}@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}nav{gap:13px}}
+@media(max-width:720px){header{padding:12px 4vw;flex-wrap:wrap;gap:10px}.logo{font-size:26px}nav{order:3;width:100%;justify-content:space-between}nav a{font-size:12px}.header-tools{margin-left:auto}.search{width:145px}.hero{min-height:390px;padding:62px 6vw 45px}.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}main{padding-left:4vw;padding-right:4vw}.section-head h2{font-size:20px}}
+@media(max-width:480px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.details{grid-template-columns:112px 1fr;gap:14px}.dialog{padding:18px}.details p{font-size:14px}.hero p{font-size:14px}}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="#" aria-label="CineLine — главная">CINE<span>LINE</span></a>
+  <nav><a href="#catalog" data-kind="Все">Главная</a><a href="#catalog" data-kind="Фильмы">Фильмы</a><a href="#catalog" data-kind="Аниме">Аниме</a><a href="#about">О проекте</a></nav>
+  <div class="header-tools">
+    <input id="search" class="search" type="search" placeholder="Поиск..." aria-label="Поиск по каталогу">
+    <button class="icon-btn" id="settingsBtn" aria-label="Настройки каталога" title="Настроить каталог">⚙</button>
+  </div>
+</header>
+<section class="hero">
+  <div class="hero-content">
+    <div class="eyebrow">Твоя следующая история начинается здесь</div>
+    <h1>Мир кино<br>на CineLine</h1>
+    <p>Открывай фильмы, сериалы и аниме. Смотри постеры, читай описания, изучай рейтинги и находи историю для следующего вечера.</p>
+    <div class="actions"><button class="btn primary" id="goCatalog">Смотреть каталог</button><button class="btn secondary" id="aboutBtn">О проекте</button></div>
+  </div>
+</section>
+<main id="catalog">
+  <div class="section-head"><h2 id="catalogTitle">Популярное сегодня</h2><span class="hint" id="resultCount">Подключение каталога</span></div>
+  <div class="filters" aria-label="Категории">
+    <button class="chip active" data-kind="Все">Все</button><button class="chip" data-kind="Фильмы">Фильмы</button><button class="chip" data-kind="Аниме">Аниме</button><button class="chip" data-kind="Сериалы">Сериалы</button>
+  </div>
+  <div id="status" class="status"><strong>Добро пожаловать в CineLine!</strong><br>Чтобы загружать актуальные фильмы, постеры и рейтинги, подключи бесплатный API-ключ TMDB в настройках каталога.</div>
+  <div class="grid" id="grid"></div>
+  <div id="empty" class="empty">Ничего не найдено. Попробуй изменить запрос или категорию.</div>
+  <div class="load-row"><button class="btn secondary" id="loadMore" hidden>Загрузить ещё</button></div>
+  <section class="notice" id="about"><strong>О CineLine</strong><br>CineLine — независимый каталог фильмов, сериалов и аниме. Данные о названиях, описаниях, рейтингах и постерах загружаются из TMDB. CineLine не размещает и не транслирует фильмы. Все права на соответствующие материалы принадлежат их правообладателям.<br><br><strong>Атрибуция:</strong> This product uses the TMDB API but is not endorsed or certified by TMDB.</section>
+</main>
+<footer><span>© 2026 CineLine. Независимый каталог кино и аниме.</span><span>Сделано для любителей хороших историй.</span></footer>
+
+<div class="modal" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+  <div class="dialog">
+    <div class="dialog-head"><h3 id="settingsTitle">Подключить каталог TMDB</h3><button class="close" data-close="settingsModal" aria-label="Закрыть">×</button></div>
+    <p>Для настоящих постеров, описаний и рейтингов нужен бесплатный API-ключ TMDB.</p>
+    <ol class="small">
+      <li>Создай аккаунт на <a class="link" href="https://www.themoviedb.org/signup" target="_blank" rel="noopener">themoviedb.org</a>.</li>
+      <li>Открой настройки API: <a class="link" href="https://www.themoviedb.org/settings/api" target="_blank" rel="noopener">TMDB API settings</a>.</li>
+      <li>Создай API key (v3 auth) и вставь его сюда.</li>
+    </ol>
+    <label for="apiKey"><strong>TMDB API Key (v3)</strong></label>
+    <input id="apiKey" class="key-input" type="password" autocomplete="off" placeholder="Вставь свой API-ключ">
+    <p class="small">Ключ сохранится только в этом браузере. В статическом GitHub Pages его нельзя скрыть от посетителей сайта. Используй ключ с ограничениями и не вставляй пароль от аккаунта.</p>
+    <div class="actions"><button class="btn primary" id="saveKey">Сохранить и загрузить</button><button class="btn ghost" id="clearKey">Удалить ключ</button></div>
+  </div>
+</div>
+
+<div class="modal" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+  <div class="dialog">
+    <div class="dialog-head"><h3 id="detailTitle">Информация</h3><button class="close" data-close="detailModal" aria-label="Закрыть">×</button></div>
+    <div id="detailBody"></div>
+  </div>
+</div>
+
+<script>
+const API_BASE='https://api.themoviedb.org/3';
+const IMG_BASE='https://image.tmdb.org/t/p/w500';
+const BACKDROP_BASE='https://image.tmdb.org/t/p/w780';
+const state={kind:'Все',query:'',page:1,totalPages:1,loading:false,apiKey:localStorage.getItem('cineline_tmdb_key')||'',items:[]};
+const grid=document.getElementById('grid'),statusBox=document.getElementById('status'),empty=document.getElementById('empty'),search=document.getElementById('search'),loadMore=document.getElementById('loadMore');
+const $=(id)=>document.getElementById(id);
+function escapeHtml(value=''){return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function showStatus(html,type=''){statusBox.className='status'+(type?' '+type:'');statusBox.innerHTML=html;statusBox.style.display='block';}
+function hideStatus(){statusBox.style.display='none';}
+function openModal(id){$(id).classList.add('open');document.body.style.overflow='hidden';}
+function closeModal(id){$(id).classList.remove('open');if(!document.querySelector('.modal.open'))document.body.style.overflow='';}
+document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>closeModal(b.dataset.close)));
+document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)closeModal(m.id)}));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.modal.open').forEach(m=>closeModal(m.id));});
+$('settingsBtn').addEventListener('click',()=>{$('apiKey').value=state.apiKey;openModal('settingsModal')});
+$('saveKey').addEventListener('click',()=>{const key=$('apiKey').value.trim();if(!key){showStatus('Вставь API-ключ TMDB, чтобы подключить каталог.','error');return;}state.apiKey=key;localStorage.setItem('cineline_tmdb_key',key);closeModal('settingsModal');state.page=1;loadCatalog(true);});
+$('clearKey').addEventListener('click',()=>{state.apiKey='';localStorage.removeItem('cineline_tmdb_key');$('apiKey').value='';grid.innerHTML='';$('resultCount').textContent='Каталог не подключён';loadMore.hidden=true;showStatus('API-ключ удалён. Добавь новый ключ TMDB, чтобы снова загружать каталог.');closeModal('settingsModal')});
+$('goCatalog').addEventListener('click',()=>$('catalog').scrollIntoView({behavior:'smooth'}));
+$('aboutBtn').addEventListener('click',()=>$('about').scrollIntoView({behavior:'smooth'}));
+document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>setKind(b.dataset.kind)));
+document.querySelectorAll('nav a[data-kind]').forEach(a=>a.addEventListener('click',()=>setKind(a.dataset.kind)));
+function setKind(kind){state.kind=kind;state.page=1;document.querySelectorAll('.chip').forEach(b=>b.classList.toggle('active',b.dataset.kind===kind));$('catalogTitle').textContent=kind==='Все'?'Популярное сегодня':kind;loadCatalog(true);}
+let searchTimer;
+search.addEventListener('input',()=>{state.query=search.value.trim();clearTimeout(searchTimer);searchTimer=setTimeout(()=>{state.page=1;loadCatalog(true)},400);});
+function classify(item,mediaType){if(state.kind==='Аниме')return 'Аниме';if(mediaType==='tv')return 'Сериал';return 'Фильм';}
+function posterUrl(path){return path?IMG_BASE+path:'';}
+function itemTitle(item){return item.title||item.name||'Без названия';}
+function itemYear(item){const d=item.release_date||item.first_air_date||'';return d?d.slice(0,4):'Год неизвестен';}
+function normalize(items,mediaType){return items.map(x=>({...x,media_type:x.media_type||mediaType}));}
+async function api(path,params={}){const url=new URL(API_BASE+path);url.searchParams.set('api_key',state.apiKey);url.searchParams.set('language','ru-RU');Object.entries(params).forEach(([k,v])=>url.searchParams.set(k,v));const response=await fetch(url);if(!response.ok){let message='Ошибка TMDB ('+response.status+')';try{const data=await response.json();if(data.status_message)message=data.status_message}catch{}throw new Error(message)}return response.json();}
+async function getItems(page){
+  const q=state.query;
+  if(q){
+    if(state.kind==='Фильмы'){const d=await api('/search/movie',{query:q,page,include_adult:'false'});return normalize(d.results,'movie')}
+    if(state.kind==='Сериалы'){const d=await api('/search/tv',{query:q,page});return normalize(d.results,'tv')}
+    if(state.kind==='Аниме'){const [m,t]=await Promise.all([api('/search/movie',{query:q,page,include_adult:'false'}),api('/search/tv',{query:q,page})]);return [...normalize(m.results,'movie'),...normalize(t.results,'tv')].filter(x=>x.original_language==='ja'&&(x.genre_ids||[]).includes(16))}
+    const d=await api('/search/multi',{query:q,page,include_adult:'false'});return (d.results||[]).filter(x=>['movie','tv'].includes(x.media_type));
+  }
+  if(state.kind==='Фильмы'){const d=await api('/movie/popular',{page});return normalize(d.results,'movie')}
+  if(state.kind==='Сериалы'){const d=await api('/tv/popular',{page});return normalize(d.results,'tv')}
+  if(state.kind==='Аниме'){
+    const [m,t]=await Promise.all([api('/discover/movie',{page,with_genres:'16',with_original_language:'ja',sort_by:'popularity.desc'}),api('/discover/tv',{page,with_genres:'16',with_original_language:'ja',sort_by:'popularity.desc'})]);
+    return [...normalize(m.results,'movie'),...normalize(t.results,'tv')].sort((a,b)=>(b.popularity||0)-(a.popularity||0));
+  }
+  const d=await api('/trending/all/week',{page});return (d.results||[]).filter(x=>['movie','tv'].includes(x.media_type));
+}
+function cardMarkup(item,index){
+  const title=escapeHtml(itemTitle(item)),poster=posterUrl(item.poster_path),rating=Number(item.vote_average||0).toFixed(1),type=item.media_type==='tv'?'Сериал':(item.genre_ids||[]).includes(16)&&item.original_language==='ja'?'Аниме':'Фильм';
+  const alt=escapeHtml('Постер: '+itemTitle(item));
+  return `<article class="card" tabindex="0" role="button" data-index="${index}" aria-label="Открыть ${title}">
+    <div class="poster-wrap">${poster?`<img class="poster" loading="lazy" src="${poster}" alt="${alt}" onerror="this.style.display='none'">`:`<div class="poster"></div>`}
+    ${rating!=='0.0'?`<span class="rating">★ ${rating}</span>`:''}<span class="type-tag">${type}</span></div>
+    <div class="name">${title}</div><div class="meta"><span>${itemYear(item)}</span><span>${rating!=='0.0'?'★ '+rating:'—'}</span></div></article>`;
+}
+async function loadCatalog(reset=false){
+  if(!state.apiKey){showStatus('<strong>Подключи настоящий каталог.</strong><br>Нажми ⚙ вверху и добавь API-ключ TMDB. После подключения здесь появятся реальные постеры, названия, описания и рейтинги.');$('resultCount').textContent='Нужен API-ключ';grid.innerHTML='';loadMore.hidden=true;empty.style.display='none';return;}
+  if(state.loading)return;state.loading=true;loadMore.disabled=true;loadMore.innerHTML='<span class="spinner"></span>';
+  if(reset){grid.innerHTML='';state.items=[];showStatus('<span class="spinner"></span> Загружаем каталог CineLine…');}
+  try{
+    const page=state.page;const items=await getItems(page);state.totalPages=Math.min(500,page+(items.length?1:0));state.items=reset?items:state.items.concat(items);
+    grid.innerHTML=state.items.map((item,i)=>cardMarkup(item,i)).join('');
+    grid.querySelectorAll('.card').forEach(card=>{const open=()=>showDetails(state.items[Number(card.dataset.index)]);card.addEventListener('click',open);card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}})});
+    hideStatus();empty.style.display=state.items.length?'none':'block';$('resultCount').textContent=state.items.length+' материалов';
+    loadMore.hidden=items.length===0||items.length<20;loadMore.disabled=false;loadMore.textContent='Загрузить ещё';
+  }catch(err){showStatus('<strong>Не удалось загрузить каталог.</strong><br>'+escapeHtml(err.message)+'<br>Проверь API-ключ и подключение к интернету.','error');if(reset)grid.innerHTML='';$('resultCount').textContent='Ошибка загрузки';loadMore.hidden=true;}
+  finally{state.loading=false;loadMore.disabled=false;loadMore.textContent='Загрузить ещё';}
+}
+loadMore.addEventListener('click',()=>{state.page+=1;loadCatalog(false)});
+async function showDetails(item){
+  if(!item)return;const media=item.media_type==='tv'?'tv':'movie',id=item.id;
+  $('detailTitle').textContent=itemTitle(item);$('detailBody').innerHTML='<span class="spinner"></span> Загружаем подробности…';openModal('detailModal');
+  try{
+    const d=await api('/'+media+'/'+id,{append_to_response:'videos'});
+    const poster=posterUrl(d.poster_path),year=itemYear(d),rating=Number(d.vote_average||0).toFixed(1),genres=(d.genres||[]).map(g=>g.name).join(', ')||'Не указано';
+    const trailer=(d.videos?.results||[]).find(v=>v.site==='YouTube'&&v.type==='Trailer'&&v.official)|| (d.videos?.results||[]).find(v=>v.site==='YouTube'&&v.type==='Trailer');
+    const trailerHtml=trailer?`<p><a class="link" href="https://www.youtube.com/watch?v=${encodeURIComponent(trailer.key)}" target="_blank" rel="noopener">▶ Смотреть официальный трейлер на YouTube</a></p>`:'';
+    $('detailBody').innerHTML=`<div class="details">${poster?`<img src="${poster}" alt="Постер ${escapeHtml(itemTitle(d))}">`:'<div class="poster"></div>'}<div><div class="detail-meta">${media==='movie'?'Фильм':'Сериал'} · ${year}<br>★ ${rating} / 10<br>Жанры: ${escapeHtml(genres)}${d.runtime?'<br>Длительность: '+d.runtime+' мин.':''}${d.number_of_seasons?'<br>Сезонов: '+d.number_of_seasons:''}</div><p>${escapeHtml(d.overview||'Описание пока не предоставлено.')}</p>${trailerHtml}</div></div>`;
+  }catch(err){$('detailBody').textContent='Не удалось загрузить подробности: '+err.message;}
+}
+if(state.apiKey){loadCatalog(true);}else{showStatus('<strong>Каталог CineLine готов к подключению!</strong><br>Нажми ⚙ в верхней панели и добавь API-ключ TMDB. Это включит настоящие постеры, поиск, рейтинги и описания.');$('resultCount').textContent='Ожидает подключения';}
+</script>
+</body>
+</html>
